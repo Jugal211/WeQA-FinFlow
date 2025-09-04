@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "279365822397",
+    "firebase_url": "https://weqa-finflow1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "weqa-finflow1",
+    "storage_bucket": "weqa-finflow1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:279365822397:android:d49d7d7b538e8ca87fd4d4",
+        "android_client_info": {
+          "package_name": "com.weqa.finflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "279365822397-3e1s29f64mr4d805r7scvi581akcttgb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmnwlqbWusmUWIRVMrkMe6Xe9ttqp9M4c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "279365822397-3e1s29f64mr4d805r7scvi581akcttgb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "279365822397-mhle8fbd8i815r3gesc6ktmnsmsqmi3j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.weqa.finflow"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

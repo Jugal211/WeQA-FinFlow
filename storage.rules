@@ -1,0 +1,33 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Users can only access their own files
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Receipt uploads - users can only upload to their own folder
+    match /receipts/{userId}/{receiptId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId
+        && resource.size < 10 * 1024 * 1024 // 10MB limit
+        && resource.contentType.matches('image/.*');
+    }
+    
+    // Profile pictures
+    match /profile_pictures/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId
+        && resource.size < 5 * 1024 * 1024 // 5MB limit
+        && resource.contentType.matches('image/.*');
+    }
+    
+    // Documents
+    match /documents/{userId}/{documentId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId
+        && resource.size < 20 * 1024 * 1024 // 20MB limit
+        && (resource.contentType.matches('image/.*') || 
+            resource.contentType.matches('application/pdf') ||
+            resource.contentType.matches('application/msword') ||
+            resource.contentType.matches('application/vnd.openxmlformats-officedocument.wordprocessingml.document'));
+    }
+  }
+}
