@@ -1,4 +1,3 @@
-
 import 'base.dart';
 
 class EmptySerializer implements Serializer<Map<String, dynamic>> {
@@ -22,7 +21,9 @@ class DataConnectSerializer<T> implements Serializer<T> {
     if (json is Map<String, dynamic>) {
       return fromJsonFunction(json);
     }
-    throw FormatException('Expected a Map<String, dynamic> but got ${json.runtimeType}');
+    throw FormatException(
+      'Expected a Map<String, dynamic> but got ${json.runtimeType}',
+    );
   }
 
   @override

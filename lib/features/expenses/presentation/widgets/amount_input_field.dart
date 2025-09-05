@@ -36,7 +36,7 @@ class AmountInputField extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          
+
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -48,13 +48,17 @@ class AmountInputField extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              
+
               Expanded(
                 child: TextFormField(
                   controller: controller,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^\d+\.?\d{0,2}'),
+                    ),
                   ],
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: Theme.of(context).primaryColor,
@@ -62,10 +66,14 @@ class AmountInputField extends StatelessWidget {
                   ),
                   decoration: InputDecoration(
                     hintText: '0.00',
-                    hintStyle: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: ColorUtils.withOpacity(Theme.of(context).primaryColor, 0.3),
-                      fontWeight: FontWeight.bold,
-                    ),
+                    hintStyle: Theme.of(context).textTheme.headlineMedium
+                        ?.copyWith(
+                          color: ColorUtils.withOpacity(
+                            Theme.of(context).primaryColor,
+                            0.3,
+                          ),
+                          fontWeight: FontWeight.bold,
+                        ),
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,
@@ -79,9 +87,9 @@ class AmountInputField extends StatelessWidget {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 8),
-          
+
           // Quick Amount Buttons
           Wrap(
             spacing: 8,
@@ -100,7 +108,10 @@ class AmountInputField extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: ColorUtils.withOpacity(Theme.of(context).primaryColor, 0.3),
+                      color: ColorUtils.withOpacity(
+                        Theme.of(context).primaryColor,
+                        0.3,
+                      ),
                     ),
                   ),
                   child: Text(

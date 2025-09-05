@@ -2,21 +2,25 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final authServiceProvider = Provider<AuthService>((ref) => AuthService());
 
 class AuthService {
-  static final FirebaseAuth _auth = FirebaseAuth.instance;
-  static final GoogleSignIn _googleSignIn = GoogleSignIn(
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: ['email', 'profile'],
+    clientId: '448618578101-nvaj6aa00qa8j7od6jdg40551fhbkviq.apps.googleusercontent.com'
   );
 
   // Get current user
-  static User? get currentUser => _auth.currentUser;
+  User? get currentUser => _auth.currentUser;
 
   // Auth state stream
-  static Stream<User?> get authStateChanges => _auth.authStateChanges();
+  Stream<User?> get authStateChanges => _auth.authStateChanges();
 
   // Sign up with email and password
-  static Future<UserCredential?> signUpWithEmailPassword({
+  Future<UserCredential> signUpWithEmailPassword({
     required String email,
     required String password,
     required String displayName,
@@ -40,7 +44,7 @@ class AuthService {
   }
 
   // Sign in with email and password
-  static Future<UserCredential?> signInWithEmailPassword({
+  Future<UserCredential> signInWithEmailPassword({
     required String email,
     required String password,
   }) async {
@@ -57,7 +61,7 @@ class AuthService {
   }
 
   // Sign in with Google
-  static Future<UserCredential?> signInWithGoogle() async {
+  Future<UserCredential?> signInWithGoogle() async {
     try {
       if (kIsWeb) {
         // Web implementation
@@ -71,11 +75,12 @@ class AuthService {
         final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
         if (googleUser == null) return null;
 
-        // Get auth details
+        // Obtain auth details from request
         final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
         final credential = GoogleAuthProvider.credential(
-          accessToken: googleAuth.accessToken,
           idToken: googleAuth.idToken,
+          accessToken: googleAuth.accessToken,
         );
 
         return await _auth.signInWithCredential(credential);
@@ -87,8 +92,8 @@ class AuthService {
     }
   }
 
-  // Sign in with Apple (iOS only)
-  static Future<UserCredential?> signInWithApple() async {
+  // Sign in with Apple
+  Future<UserCredential> signInWithApple() async {
     try {
       final appleCredential = await SignInWithApple.getAppleIDCredential(
         scopes: [
@@ -121,7 +126,7 @@ class AuthService {
   }
 
   // Send password reset email
-  static Future<void> sendPasswordResetEmail(String email) async {
+  Future<void> sendPasswordResetEmail(String email) async {
     try {
       await _auth.sendPasswordResetEmail(email: email);
     } on FirebaseAuthException catch (e) {
@@ -132,7 +137,7 @@ class AuthService {
   }
 
   // Update password
-  static Future<void> updatePassword(String newPassword) async {
+  Future<void> updatePassword(String newPassword) async {
     try {
       await _auth.currentUser?.updatePassword(newPassword);
     } on FirebaseAuthException catch (e) {
@@ -143,7 +148,7 @@ class AuthService {
   }
 
   // Update profile
-  static Future<void> updateProfile({
+  Future<void> updateProfile({
     String? displayName,
     String? photoURL,
   }) async {
@@ -159,7 +164,7 @@ class AuthService {
   }
 
   // Sign out
-  static Future<void> signOut() async {
+  Future<void> signOut() async {
     try {
       await Future.wait([
         _auth.signOut(),
@@ -171,7 +176,7 @@ class AuthService {
   }
 
   // Delete account
-  static Future<void> deleteAccount() async {
+  Future<void> deleteAccount() async {
     try {
       await _auth.currentUser?.delete();
     } on FirebaseAuthException catch (e) {
@@ -182,7 +187,7 @@ class AuthService {
   }
 
   // Handle Firebase Auth exceptions
-  static String _handleAuthException(FirebaseAuthException e) {
+  String _handleAuthException(FirebaseAuthException e) {
     switch (e.code) {
       case 'weak-password':
         return 'The password provided is too weak.';
@@ -207,18 +212,10 @@ class AuthService {
     }
   }
 
-  // Check if user is signed in
-  static bool get isSignedIn => _auth.currentUser != null;
-
-  // Get user ID
-  static String? get userId => _auth.currentUser?.uid;
-
-  // Get user email
-  static String? get userEmail => _auth.currentUser?.email;
-
-  // Get user display name
-  static String? get userDisplayName => _auth.currentUser?.displayName;
-
-  // Get user photo URL
-  static String? get userPhotoURL => _auth.currentUser?.photoURL;
+  // Getters for user state
+  bool get isSignedIn => _auth.currentUser != null;
+  String? get userId => _auth.currentUser?.uid;
+  String? get userEmail => _auth.currentUser?.email;
+  String? get userDisplayName => _auth.currentUser?.displayName;
+  String? get userPhotoURL => _auth.currentUser?.photoURL;
 }

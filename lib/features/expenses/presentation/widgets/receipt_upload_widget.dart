@@ -22,13 +22,10 @@ class ReceiptUploadWidget extends StatelessWidget {
       children: [
         const Text(
           'Receipt (Optional)',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 12),
-        
+
         if (receiptImage == null)
           _buildUploadArea(context)
         else
@@ -71,10 +68,7 @@ class ReceiptUploadWidget extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Tap to add photo',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey[500],
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey[500]),
             ),
           ],
         ),
@@ -100,7 +94,7 @@ class ReceiptUploadWidget extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           ),
-          
+
           Container(
             padding: const EdgeInsets.all(12),
             child: Row(
@@ -111,24 +105,19 @@ class ReceiptUploadWidget extends StatelessWidget {
                     children: [
                       Text(
                         receiptImage!.name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: const TextStyle(fontWeight: FontWeight.w500),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Receipt uploaded',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey[600],
-                        ),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                       ),
                     ],
                   ),
                 ),
-                
+
                 Row(
                   children: [
                     IconButton(
@@ -138,7 +127,11 @@ class ReceiptUploadWidget extends StatelessWidget {
                     ),
                     IconButton(
                       onPressed: onImageRemoved,
-                      icon: const Icon(Icons.delete, size: 20, color: Colors.red),
+                      icon: const Icon(
+                        Icons.delete,
+                        size: 20,
+                        color: Colors.red,
+                      ),
                       tooltip: 'Remove image',
                     ),
                   ],
@@ -164,13 +157,10 @@ class ReceiptUploadWidget extends StatelessWidget {
           children: [
             const Text(
               'Select Image Source',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
-            
+
             Row(
               children: [
                 Expanded(
@@ -192,9 +182,9 @@ class ReceiptUploadWidget extends StatelessWidget {
                 ),
               ],
             ),
-            
+
             const SizedBox(height: 20),
-            
+
             SizedBox(
               width: double.infinity,
               child: TextButton(
@@ -222,17 +212,11 @@ class ReceiptUploadWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: ColorUtils.withOpacity(primaryColor, 0.1),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: ColorUtils.withOpacity(primaryColor, 0.3),
-          ),
+          border: Border.all(color: ColorUtils.withOpacity(primaryColor, 0.3)),
         ),
         child: Column(
           children: [
-            Icon(
-              icon,
-              size: 32,
-              color: Theme.of(context).primaryColor,
-            ),
+            Icon(icon, size: 32, color: Theme.of(context).primaryColor),
             const SizedBox(height: 8),
             Text(
               label,
@@ -249,7 +233,7 @@ class ReceiptUploadWidget extends StatelessWidget {
 
   Future<void> _pickImage(BuildContext context, ImageSource source) async {
     Navigator.pop(context);
-    
+
     final picker = ImagePicker();
     final image = await picker.pickImage(
       source: source,
@@ -257,7 +241,7 @@ class ReceiptUploadWidget extends StatelessWidget {
       maxHeight: 1024,
       imageQuality: 80,
     );
-    
+
     if (image != null) {
       onImageSelected(image);
     }

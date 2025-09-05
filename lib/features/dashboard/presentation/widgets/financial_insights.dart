@@ -11,50 +11,54 @@ class FinancialInsights extends StatelessWidget {
       children: [
         Text(
           'AI Financial Insights',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
-        
+
         // Insights Cards
         _buildInsightCard(
           context,
           title: 'Spending Pattern Alert',
-          message: 'You\'ve spent 20% more on dining out this month compared to last month. Consider cooking at home more often.',
+          message:
+              'You\'ve spent 20% more on dining out this month compared to last month. Consider cooking at home more often.',
           icon: Icons.restaurant,
           color: const Color(0xFFFF9800),
           type: InsightType.warning,
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         _buildInsightCard(
           context,
           title: 'Investment Opportunity',
-          message: 'Based on your savings pattern, you can increase your SIP by ₹2,000 to reach your retirement goal faster.',
+          message:
+              'Based on your savings pattern, you can increase your SIP by ₹2,000 to reach your retirement goal faster.',
           icon: Icons.trending_up,
           color: const Color(0xFF4CAF50),
           type: InsightType.suggestion,
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         _buildInsightCard(
           context,
           title: 'Budget Achievement',
-          message: 'Great job! You\'re 15% under budget for transportation this month. Keep it up!',
+          message:
+              'Great job! You\'re 15% under budget for transportation this month. Keep it up!',
           icon: Icons.emoji_events,
           color: const Color(0xFF2196F3),
           type: InsightType.achievement,
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         _buildInsightCard(
           context,
           title: 'Goal Progress',
-          message: 'You\'re on track to complete your vacation goal 2 months early. Consider setting a new goal!',
+          message:
+              'You\'re on track to complete your vacation goal 2 months early. Consider setting a new goal!',
           icon: Icons.flag,
           color: const Color(0xFF9C27B0),
           type: InsightType.info,
@@ -84,11 +88,7 @@ class FinancialInsights extends StatelessWidget {
                 color: ColorUtils.withOpacity(color, 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(
-                icon,
-                color: color,
-                size: 24,
-              ),
+              child: Icon(icon, color: color, size: 24),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -100,9 +100,8 @@ class FinancialInsights extends StatelessWidget {
                       Expanded(
                         child: Text(
                           title,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(fontWeight: FontWeight.w600),
                         ),
                       ),
                       _buildInsightBadge(context, type),
@@ -171,9 +170,4 @@ class FinancialInsights extends StatelessWidget {
   }
 }
 
-enum InsightType {
-  warning,
-  suggestion,
-  achievement,
-  info,
-}
+enum InsightType { warning, suggestion, achievement, info }

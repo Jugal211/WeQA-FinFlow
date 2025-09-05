@@ -12,12 +12,12 @@ class QuickActions extends StatelessWidget {
       children: [
         Text(
           'Quick Actions',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
-        
+
         Row(
           children: [
             Expanded(
@@ -41,9 +41,9 @@ class QuickActions extends StatelessWidget {
             ),
           ],
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         Row(
           children: [
             Expanded(
@@ -62,7 +62,8 @@ class QuickActions extends StatelessWidget {
                 title: 'Calculators',
                 icon: Icons.calculate_outlined,
                 color: const Color(0xFFFF9800),
-                onTap: () => Navigator.pushNamed(context, AppRouter.calculators),
+                onTap: () =>
+                    Navigator.pushNamed(context, AppRouter.calculators),
               ),
             ),
           ],
@@ -93,19 +94,15 @@ class QuickActions extends StatelessWidget {
                   color: ColorUtils.withOpacity(color, 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  icon,
-                  color: color,
-                  size: 32,
-                ),
+                child: Icon(icon, color: color, size: 32),
               ),
               const SizedBox(height: 12),
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),

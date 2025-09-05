@@ -8,7 +8,7 @@ class ExpenseSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentMonth = DateFormat('MMMM yyyy').format(DateTime.now());
-    
+
     return Container(
       margin: const EdgeInsets.all(16),
       child: Card(
@@ -38,7 +38,7 @@ class ExpenseSummaryCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              
+
               const Text(
                 '₹45,000',
                 style: TextStyle(
@@ -47,19 +47,16 @@ class ExpenseSummaryCard extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              
+
               const SizedBox(height: 4),
-              
+
               const Text(
                 'Total Expenses',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: Colors.white70, fontSize: 16),
               ),
-              
+
               const SizedBox(height: 20),
-              
+
               Row(
                 children: [
                   Expanded(
@@ -69,11 +66,7 @@ class ExpenseSummaryCard extends StatelessWidget {
                       Icons.calendar_view_week,
                     ),
                   ),
-                  Container(
-                    width: 1,
-                    height: 40,
-                    color: Colors.white30,
-                  ),
+                  Container(width: 1, height: 40, color: Colors.white30),
                   Expanded(
                     child: _buildSummaryItem(
                       'Average/Day',
@@ -81,11 +74,7 @@ class ExpenseSummaryCard extends StatelessWidget {
                       Icons.today,
                     ),
                   ),
-                  Container(
-                    width: 1,
-                    height: 40,
-                    color: Colors.white30,
-                  ),
+                  Container(width: 1, height: 40, color: Colors.white30),
                   Expanded(
                     child: _buildSummaryItem(
                       'Transactions',
@@ -105,11 +94,7 @@ class ExpenseSummaryCard extends StatelessWidget {
   Widget _buildSummaryItem(String label, String value, IconData icon) {
     return Column(
       children: [
-        Icon(
-          icon,
-          color: Colors.white70,
-          size: 20,
-        ),
+        Icon(icon, color: Colors.white70, size: 20),
         const SizedBox(height: 4),
         Text(
           value,
@@ -121,10 +106,7 @@ class ExpenseSummaryCard extends StatelessWidget {
         ),
         Text(
           label,
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 12,
-          ),
+          style: const TextStyle(color: Colors.white70, fontSize: 12),
         ),
       ],
     );

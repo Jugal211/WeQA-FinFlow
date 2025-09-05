@@ -59,10 +59,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
       appBar: AppBar(
         title: const Text('Add Expense'),
         actions: [
-          TextButton(
-            onPressed: _saveExpense,
-            child: const Text('Save'),
-          ),
+          TextButton(onPressed: _saveExpense, child: const Text('Save')),
         ],
       ),
       body: Form(
@@ -125,15 +122,17 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.calendar_today),
                 title: const Text('Date'),
-                subtitle:
-                    Text(DateFormat('MMM dd, yyyy').format(_selectedDate)),
+                subtitle: Text(
+                  DateFormat('MMM dd, yyyy').format(_selectedDate),
+                ),
                 trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                 onTap: () async {
                   final date = await showDatePicker(
                     context: context,
                     initialDate: _selectedDate,
-                    firstDate:
-                        DateTime.now().subtract(const Duration(days: 365)),
+                    firstDate: DateTime.now().subtract(
+                      const Duration(days: 365),
+                    ),
                     lastDate: DateTime.now(),
                   );
                   if (date != null) {
@@ -163,9 +162,11 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                 contentPadding: EdgeInsets.zero,
                 secondary: const Icon(Icons.repeat),
                 title: const Text('Recurring Expense'),
-                subtitle: Text(_isRecurring
-                    ? 'This expense repeats ${_recurringFrequency?.toLowerCase()}'
-                    : 'One-time expense'),
+                subtitle: Text(
+                  _isRecurring
+                      ? 'This expense repeats ${_recurringFrequency?.toLowerCase()}'
+                      : 'One-time expense',
+                ),
                 value: _isRecurring,
                 onChanged: (value) {
                   setState(() {
@@ -252,25 +253,24 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
       children: [
         const Text(
           'Tags',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            ..._tags.map((tag) => Chip(
-                  label: Text(tag),
-                  deleteIcon: const Icon(Icons.close, size: 18),
-                  onDeleted: () {
-                    setState(() {
-                      _tags.remove(tag);
-                    });
-                  },
-                )),
+            ..._tags.map(
+              (tag) => Chip(
+                label: Text(tag),
+                deleteIcon: const Icon(Icons.close, size: 18),
+                onDeleted: () {
+                  setState(() {
+                    _tags.remove(tag);
+                  });
+                },
+              ),
+            ),
             ActionChip(
               label: const Text('+ Add Tag'),
               onPressed: _showAddTagDialog,
@@ -299,10 +299,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
               },
               child: Column(
                 children: _paymentMethods.map((method) {
-                  return RadioItem<String>(
-                    value: method,
-                    title: Text(method),
-                  );
+                  return RadioItem<String>(value: method, title: Text(method));
                 }).toList(),
               ),
             ),
@@ -320,9 +317,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
         title: const Text('Add Tag'),
         content: TextField(
           controller: tagController,
-          decoration: const InputDecoration(
-            hintText: 'Enter tag name',
-          ),
+          decoration: const InputDecoration(hintText: 'Enter tag name'),
           autofocus: true,
         ),
         actions: [

@@ -39,7 +39,10 @@ class ExpenseListItem extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: ColorUtils.withOpacity(_getCategoryColor(category), 0.1),
+                  color: ColorUtils.withOpacity(
+                    _getCategoryColor(category),
+                    0.1,
+                  ),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
@@ -48,9 +51,9 @@ class ExpenseListItem extends StatelessWidget {
                   size: 24,
                 ),
               ),
-              
+
               const SizedBox(width: 16),
-              
+
               // Expense Details
               Expanded(
                 child: Column(
@@ -64,17 +67,18 @@ class ExpenseListItem extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    
+
                     const SizedBox(height: 4),
-                    
+
                     Row(
                       children: [
                         Text(
                           category,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Colors.grey[600],
-                            fontWeight: FontWeight.w500,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Colors.grey[600],
+                                fontWeight: FontWeight.w500,
+                              ),
                         ),
                         const SizedBox(width: 8),
                         Container(
@@ -88,22 +92,21 @@ class ExpenseListItem extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(
                           paymentMethod,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Colors.grey[600],
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: Colors.grey[600]),
                         ),
                       ],
                     ),
-                    
+
                     const SizedBox(height: 4),
-                    
+
                     Text(
                       DateFormat('MMM dd, yyyy • HH:mm').format(date),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.grey[500],
-                      ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: Colors.grey[500]),
                     ),
-                    
+
                     // Tags
                     if (tags.isNotEmpty) ...[
                       const SizedBox(height: 8),
@@ -134,9 +137,9 @@ class ExpenseListItem extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               const SizedBox(width: 16),
-              
+
               // Amount and Actions
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -148,9 +151,9 @@ class ExpenseListItem extends StatelessWidget {
                       color: const Color(0xFFE53935),
                     ),
                   ),
-                  
+
                   const SizedBox(height: 8),
-                  
+
                   PopupMenuButton<String>(
                     icon: Icon(
                       Icons.more_vert,

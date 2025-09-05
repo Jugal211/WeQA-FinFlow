@@ -25,16 +25,12 @@ class RadioItem<T> extends StatelessWidget {
   final T value;
   final Widget title;
 
-  const RadioItem({
-    super.key,
-    required this.value,
-    required this.title,
-  });
+  const RadioItem({super.key, required this.value, required this.title});
 
   @override
   Widget build(BuildContext context) {
     final group = CustomRadioGroup.of<T>(context);
-    
+
     return InkWell(
       onTap: () {
         if (group != null) {
@@ -51,8 +47,8 @@ class RadioItem<T> extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: group?.value == value 
-                      ? Theme.of(context).primaryColor 
+                  color: group?.value == value
+                      ? Theme.of(context).primaryColor
                       : Colors.grey,
                   width: 2,
                 ),

@@ -9,9 +9,7 @@ class CalculatorsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Financial Calculators'),
-      ),
+      appBar: AppBar(title: const Text('Financial Calculators')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: GridView.count(
@@ -25,7 +23,8 @@ class CalculatorsScreen extends ConsumerWidget {
               description: 'Calculate SIP returns',
               icon: Icons.trending_up,
               color: const Color(0xFF4CAF50),
-              onTap: () => Navigator.pushNamed(context, AppRouter.sipCalculator),
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRouter.sipCalculator),
             ),
             _buildCalculatorCard(
               context,
@@ -33,7 +32,8 @@ class CalculatorsScreen extends ConsumerWidget {
               description: 'Calculate loan EMI',
               icon: Icons.calculate,
               color: const Color(0xFF2196F3),
-              onTap: () => Navigator.pushNamed(context, AppRouter.emiCalculator),
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRouter.emiCalculator),
             ),
             _buildCalculatorCard(
               context,
@@ -41,7 +41,8 @@ class CalculatorsScreen extends ConsumerWidget {
               description: 'Plan for retirement',
               icon: Icons.elderly,
               color: const Color(0xFFFF9800),
-              onTap: () => Navigator.pushNamed(context, AppRouter.retirementCalculator),
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRouter.retirementCalculator),
             ),
             _buildCalculatorCard(
               context,
@@ -49,7 +50,8 @@ class CalculatorsScreen extends ConsumerWidget {
               description: 'Calculate loan details',
               icon: Icons.account_balance,
               color: const Color(0xFF9C27B0),
-              onTap: () => Navigator.pushNamed(context, AppRouter.loanCalculator),
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRouter.loanCalculator),
             ),
             _buildCalculatorCard(
               context,
@@ -57,7 +59,10 @@ class CalculatorsScreen extends ConsumerWidget {
               description: 'Calculate compound returns',
               icon: Icons.savings,
               color: const Color(0xFF00BCD4),
-              onTap: () => Navigator.pushNamed(context, AppRouter.compoundInterestCalculator),
+              onTap: () => Navigator.pushNamed(
+                context,
+                AppRouter.compoundInterestCalculator,
+              ),
             ),
             _buildCalculatorCard(
               context,
@@ -65,7 +70,8 @@ class CalculatorsScreen extends ConsumerWidget {
               description: 'Calculate inflation effect',
               icon: Icons.show_chart,
               color: const Color(0xFFE53935),
-              onTap: () => Navigator.pushNamed(context, AppRouter.inflationCalculator),
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRouter.inflationCalculator),
             ),
           ],
         ),
@@ -97,27 +103,23 @@ class CalculatorsScreen extends ConsumerWidget {
                   color: ColorUtils.withOpacity(color, 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  icon,
-                  color: color,
-                  size: 32,
-                ),
+                child: Icon(icon, color: color, size: 32),
               ),
               const SizedBox(height: 12),
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
               Text(
                 description,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Colors.grey[600],
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
               ),
             ],
           ),

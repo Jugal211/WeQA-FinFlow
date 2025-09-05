@@ -28,10 +28,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   void _handleLogin() async {
     if (_formKey.currentState!.validate()) {
-      await ref.read(authControllerProvider.notifier).signInWithEmailPassword(
-        _emailController.text.trim(),
-        _passwordController.text,
-      );
+      await ref
+          .read(authControllerProvider.notifier)
+          .signInWithEmailPassword(
+            _emailController.text.trim(),
+            _passwordController.text,
+          );
     }
   }
 
@@ -76,7 +78,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 60),
-                
+
                 // Logo and Title
                 const Icon(
                   Icons.account_balance_wallet,
@@ -84,7 +86,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   color: Color(0xFF2E7D32),
                 ),
                 const SizedBox(height: 24),
-                
+
                 Text(
                   'WeQA FinFlow',
                   textAlign: TextAlign.center,
@@ -93,19 +95,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     color: const Color(0xFF2E7D32),
                   ),
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 Text(
                   'Your Financial Companion',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey[600],
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge?.copyWith(color: Colors.grey[600]),
                 ),
-                
+
                 const SizedBox(height: 48),
-                
+
                 // Welcome Text
                 Text(
                   'Welcome Back!',
@@ -113,18 +115,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 Text(
                   'Sign in to continue managing your finances',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.grey[600],
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
                 ),
-                
+
                 const SizedBox(height: 32),
-                
+
                 // Email Field
                 AuthTextField(
                   controller: _emailController,
@@ -135,15 +137,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     if (value == null || value.isEmpty) {
                       return 'Please enter your email';
                     }
-                    if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+                    if (!RegExp(
+                      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                    ).hasMatch(value)) {
                       return 'Please enter a valid email';
                     }
                     return null;
                   },
                 ),
-                
+
                 const SizedBox(height: 16),
-                
+
                 // Password Field
                 AuthTextField(
                   controller: _passwordController,
@@ -152,7 +156,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   prefixIcon: Icons.lock_outlined,
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                      _obscurePassword
+                          ? Icons.visibility
+                          : Icons.visibility_off,
                     ),
                     onPressed: () {
                       setState(() {
@@ -170,9 +176,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     return null;
                   },
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 // Forgot Password
                 Align(
                   alignment: Alignment.centerRight,
@@ -183,9 +189,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: const Text('Forgot Password?'),
                   ),
                 ),
-                
+
                 const SizedBox(height: 24),
-                
+
                 // Login Button
                 SizedBox(
                   height: 50,
@@ -197,15 +203,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             width: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
                             ),
                           )
                         : const Text('Sign In'),
                   ),
                 ),
-                
+
                 const SizedBox(height: 32),
-                
+
                 // Divider
                 Row(
                   children: [
@@ -220,9 +228,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const Expanded(child: Divider()),
                   ],
                 ),
-                
+
                 const SizedBox(height: 24),
-                
+
                 // Social Login Buttons
                 SocialLoginButton(
                   onPressed: isLoading ? null : _handleGoogleSignIn,
@@ -232,7 +240,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   textColor: Colors.black87,
                   borderColor: Colors.grey[300],
                 ),
-                
+
                 if (!kIsWeb) ...[
                   const SizedBox(height: 12),
                   SocialLoginButton(
@@ -243,9 +251,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     textColor: Colors.white,
                   ),
                 ],
-                
+
                 const SizedBox(height: 32),
-                
+
                 // Sign Up Link
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

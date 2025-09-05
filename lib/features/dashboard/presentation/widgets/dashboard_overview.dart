@@ -12,12 +12,12 @@ class DashboardOverview extends StatelessWidget {
       children: [
         Text(
           'Financial Overview',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
-        
+
         // Balance Cards
         Row(
           children: [
@@ -44,9 +44,9 @@ class DashboardOverview extends StatelessWidget {
             ),
           ],
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         Row(
           children: [
             Expanded(
@@ -72,9 +72,9 @@ class DashboardOverview extends StatelessWidget {
             ),
           ],
         ),
-        
+
         const SizedBox(height: 24),
-        
+
         // Expense Chart
         _buildExpenseChart(context),
       ],
@@ -98,11 +98,7 @@ class DashboardOverview extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  icon,
-                  color: color,
-                  size: 24,
-                ),
+                Icon(icon, color: color, size: 24),
                 const Spacer(),
                 Container(
                   padding: const EdgeInsets.all(4),
@@ -110,11 +106,7 @@ class DashboardOverview extends StatelessWidget {
                     color: ColorUtils.withOpacity(color, 0.1),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Icon(
-                    Icons.arrow_upward,
-                    color: color,
-                    size: 16,
-                  ),
+                  child: Icon(Icons.arrow_upward, color: color, size: 16),
                 ),
               ],
             ),
@@ -137,9 +129,9 @@ class DashboardOverview extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               subtitle,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey[500],
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: Colors.grey[500]),
             ),
           ],
         ),
@@ -242,9 +234,21 @@ class DashboardOverview extends StatelessWidget {
 
   Widget _buildLegend(BuildContext context) {
     final categories = [
-      {'name': 'Food & Dining', 'color': const Color(0xFF4CAF50), 'amount': '₹15,750'},
-      {'name': 'Transportation', 'color': const Color(0xFF2196F3), 'amount': '₹11,250'},
-      {'name': 'Shopping', 'color': const Color(0xFFFF9800), 'amount': '₹9,000'},
+      {
+        'name': 'Food & Dining',
+        'color': const Color(0xFF4CAF50),
+        'amount': '₹15,750',
+      },
+      {
+        'name': 'Transportation',
+        'color': const Color(0xFF2196F3),
+        'amount': '₹11,250',
+      },
+      {
+        'name': 'Shopping',
+        'color': const Color(0xFFFF9800),
+        'amount': '₹9,000',
+      },
       {'name': 'Others', 'color': const Color(0xFF9C27B0), 'amount': '₹9,000'},
     ];
 
@@ -271,9 +275,9 @@ class DashboardOverview extends StatelessWidget {
               ),
               Text(
                 category['amount'] as String,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),

@@ -20,13 +20,10 @@ class CategorySelector extends StatelessWidget {
       children: [
         const Text(
           'Category',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 12),
-        
+
         Container(
           height: 120,
           child: GridView.builder(
@@ -41,16 +38,19 @@ class CategorySelector extends StatelessWidget {
             itemBuilder: (context, index) {
               final category = categories[index];
               final isSelected = category == selectedCategory;
-              
+
               return GestureDetector(
                 onTap: () => onCategorySelected(category),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: isSelected 
-                        ? ColorUtils.withOpacity(Theme.of(context).primaryColor, 0.1)
+                    color: isSelected
+                        ? ColorUtils.withOpacity(
+                            Theme.of(context).primaryColor,
+                            0.1,
+                          )
                         : Colors.grey[50],
                     border: Border.all(
-                      color: isSelected 
+                      color: isSelected
                           ? Theme.of(context).primaryColor
                           : Colors.grey[300]!,
                       width: isSelected ? 2 : 1,
@@ -62,7 +62,7 @@ class CategorySelector extends StatelessWidget {
                     children: [
                       Icon(
                         _getCategoryIcon(category),
-                        color: isSelected 
+                        color: isSelected
                             ? Theme.of(context).primaryColor
                             : Colors.grey[600],
                         size: 24,
@@ -74,7 +74,7 @@ class CategorySelector extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
-                          color: isSelected 
+                          color: isSelected
                               ? Theme.of(context).primaryColor
                               : Colors.grey[700],
                         ),

@@ -14,9 +14,9 @@ class RecentTransactions extends StatelessWidget {
           children: [
             Text(
               'Recent Transactions',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             const Spacer(),
             TextButton(
@@ -28,7 +28,7 @@ class RecentTransactions extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        
+
         Card(
           elevation: 2,
           child: Column(
@@ -99,7 +99,8 @@ class RecentTransactions extends StatelessWidget {
     required Color color,
   }) {
     final isIncome = amount > 0;
-    final formattedAmount = '${isIncome ? '+' : ''}₹${amount.abs().toStringAsFixed(0)}';
+    final formattedAmount =
+        '${isIncome ? '+' : ''}₹${amount.abs().toStringAsFixed(0)}';
     final formattedDate = DateFormat('MMM dd, HH:mm').format(date);
 
     return ListTile(
@@ -110,32 +111,28 @@ class RecentTransactions extends StatelessWidget {
           color: ColorUtils.withOpacity(color, 0.1),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(
-          icon,
-          color: color,
-          size: 24,
-        ),
+        child: Icon(icon, color: color, size: 24),
       ),
       title: Text(
         title,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             category,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Colors.grey[600],
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
           ),
           Text(
             formattedDate,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Colors.grey[500],
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: Colors.grey[500]),
           ),
         ],
       ),
